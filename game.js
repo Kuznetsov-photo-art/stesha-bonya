@@ -1011,9 +1011,9 @@ function showOpts(r) {
   const box = $('#opts'); box.innerHTML = '';
   r.opts.forEach((id, i) => {
     const g = document.createElementNS(NS, 'g');
-    g.classList.add('opt', 'pop'); g.dataset.i = i;
+    g.classList.add('opt'); g.dataset.i = i;
     g.setAttribute('transform', `translate(${OPT_X[i]},${OPT_Y})`);
-    g.innerHTML = `<g class="opt-in"><circle r="31" fill="#fff" stroke="#c9b8e8" stroke-width="3"/><use href="#${id}" transform="translate(0,${13 * OPT_K[id] / 1.8}) scale(${OPT_K[id]})"/></g>`;
+    g.innerHTML = `<g class="pop"><g class="opt-in"><circle r="31" fill="#fff" stroke="#c9b8e8" stroke-width="3"/><use href="#${id}" transform="translate(0,${13 * OPT_K[id] / 1.8}) scale(${OPT_K[id]})"/></g></g>`;
     box.appendChild(g);
   });
 }
@@ -1183,3 +1183,6 @@ fit();
 // для проверки: ?end=N — сразу финал главы N
 const qEnd = +new URLSearchParams(location.search).get('end');
 if (qEnd) { $('#title').classList.add('hidden'); current = qEnd; finish(qEnd); }
+// для проверки: ?ch=N — кнопка на титуле сразу запускает главу N
+const qCh = +new URLSearchParams(location.search).get('ch');
+if (qCh && CHAPTERS[qCh - 1]) { $('#start').dataset.ch = qCh; $('#start').textContent = `Глава ${qCh} (проверка)`; }
