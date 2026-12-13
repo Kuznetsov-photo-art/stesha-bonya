@@ -131,6 +131,33 @@ const DEFS = `
   <path d="M-4.5,-130.5 Q0,-127 4.5,-130.5 Q0,-128.6 -4.5,-130.5Z" fill="#d9707a"/>
 </g>
 
+<linearGradient id="g-night" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#141130"/><stop offset=".42" stop-color="#2c2560"/><stop offset=".56" stop-color="#2d4f5a"/><stop offset="1" stop-color="#1b3a33"/>
+</linearGradient>
+<linearGradient id="g-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c5a4c"/><stop offset="1" stop-color="#173329"/></linearGradient>
+<radialGradient id="g-moon"><stop offset="0" stop-color="#fff6d6" stop-opacity=".7"/><stop offset="1" stop-color="#fff6d6" stop-opacity="0"/></radialGradient>
+<radialGradient id="g-fly"><stop offset="0" stop-color="#fffbd0"/><stop offset=".3" stop-color="#e8ff7a" stop-opacity=".8"/><stop offset="1" stop-color="#c8ff5a" stop-opacity="0"/></radialGradient>
+<radialGradient id="g-halo"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".9"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>
+<radialGradient id="g-mush"><stop offset="0" stop-color="#9ff3ff" stop-opacity=".7"/><stop offset="1" stop-color="#7be0ff" stop-opacity="0"/></radialGradient>
+
+<g id="ch-owl">
+  <path d="M-12,-4 l-4,4 M-5,-4 l0,5 M5,-4 l0,5 M12,-4 l4,4" stroke="#e8a33a" stroke-width="2.4" stroke-linecap="round"/>
+  <ellipse cx="0" cy="-26" rx="22" ry="25" fill="#8a6a4a"/>
+  <path d="M-21,-36 Q-31,-18 -17,-5 Q-15,-22 -21,-36Z M21,-36 Q31,-18 17,-5 Q15,-22 21,-36Z" fill="#6e5238"/>
+  <ellipse cx="0" cy="-20" rx="14" ry="16" fill="#e9d3ac"/>
+  <path d="M-8,-26 q2,3 4,0 q2,3 4,0 q2,3 4,0 q2,3 4,0 M-8,-18 q2,3 4,0 q2,3 4,0 q2,3 4,0 q2,3 4,0 M-6,-10 q2,3 4,0 q2,3 4,0 q2,3 4,0" stroke="#c9a878" fill="none" stroke-width="1.2"/>
+  <path d="M-17,-60 L-23,-76 L-8,-65Z M17,-60 L23,-76 L8,-65Z" fill="#6e5238"/>
+  <ellipse cx="0" cy="-52" rx="21" ry="16" fill="#9a7854"/>
+  <circle cx="-8.5" cy="-53" r="8" fill="#fff"/><circle cx="8.5" cy="-53" r="8" fill="#fff"/>
+  <g class="look"><circle cx="-8" cy="-53" r="4.6" fill="#f0a830"/><circle cx="9" cy="-53" r="4.6" fill="#f0a830"/>
+  <circle cx="-8" cy="-53" r="2.5" fill="#1b1410"/><circle cx="9" cy="-53" r="2.5" fill="#1b1410"/>
+  <circle cx="-7" cy="-54.4" r="1" fill="#fff"/><circle cx="10" cy="-54.4" r="1" fill="#fff"/></g>
+  <circle cx="-8.5" cy="-53" r="9.4" fill="none" stroke="#d4a83e" stroke-width="1.5"/><circle cx="8.5" cy="-53" r="9.4" fill="none" stroke="#d4a83e" stroke-width="1.5"/>
+  <path d="M-1,-54 Q0,-56 1,-54" stroke="#d4a83e" stroke-width="1.5" fill="none"/>
+  <path d="M-3.4,-45.5 L3.4,-45.5 L0,-39Z" fill="#f0a030"/>
+</g>
+<g id="it-fly"><circle r="11" fill="url(#g-fly)"/><circle r="2.6" fill="#fffbd0"/><ellipse cx="-2.5" cy="-2.5" rx="2.6" ry="1.4" fill="#ffffff" opacity=".55" transform="rotate(-30)"/></g>
+
 <g id="ch-star">
   <circle r="30" fill="#ffe9c9"/>
   <path d="M0,-17 L5,-5.5 L17,-5 L7.5,3 L11,15 L0,8 L-11,15 L-7.5,3 L-17,-5 L-5,-5.5Z" fill="#ffc94a" stroke="#e9a23a" stroke-width="1.5" stroke-linejoin="round"/>
@@ -220,7 +247,7 @@ function buildScene() {
 const SPOTS = [
   { id: 'bushL', x: 64, y: 468, item: 'it-ball', say: 'Мячик! Красивый, но не то', art: bush('#3f8a3c', '#56a64b') },
   { id: 'can', x: 186, y: 446, item: 'it-slipper', say: 'Папин тапок! Вот он где', art: `<path d="M-14,0 L-12,-22 H12 L14,0Z" fill="#4aa0b8"/><path d="M12,-18 L28,-30 L30,-26 L14,-12" fill="#3b8aa2"/><path d="M-12,-18 Q-24,-18 -20,-6" stroke="#3b8aa2" stroke-width="3" fill="none"/><ellipse cx="0" cy="-22" rx="12" ry="3" fill="#2f7890"/>` },
-  { id: 'pot', x: 306, y: 470, item: 'it-bone', say: 'Косточка! Боня очень доволен', art: `<path d="M-14,-24 H14 L10,0 H-10Z" fill="#cf6b3e"/><rect x="-16" y="-28" width="32" height="6" rx="2" fill="#b85a30"/>
+  { id: 'pot', x: 306, y: 470, item: 'it-bone', say: 'Косточка! Боня очень довольна', art: `<path d="M-14,-24 H14 L10,0 H-10Z" fill="#cf6b3e"/><rect x="-16" y="-28" width="32" height="6" rx="2" fill="#b85a30"/>
     <path d="M-6,-28 Q-8,-44 -12,-50M0,-28 V-56M6,-28 Q9,-42 13,-48" stroke="#4f8d3a" stroke-width="2" fill="none"/>
     <circle cx="-12" cy="-52" r="5" fill="#f06a8a"/><circle cx="0" cy="-58" r="5.5" fill="#f7d34a"/><circle cx="13" cy="-50" r="5" fill="#b38cf0"/><circle cx="0" cy="-58" r="2" fill="#e07a2a"/>` },
   { id: 'stump', x: 52, y: 584, item: 'it-hedgehog', say: 'Ой, ёжик! Боня, не трогай, он колючий', art: `<path d="M-20,0 V-24 H20 V0Z" fill="#8a5a36"/><ellipse cx="0" cy="-24" rx="20" ry="7" fill="#d8b07a"/><ellipse cx="0" cy="-24" rx="12" ry="4" fill="none" stroke="#b88c58"/><ellipse cx="0" cy="-24" rx="5" ry="1.8" fill="none" stroke="#b88c58"/><path d="M-20,-4 L-30,0 M20,-6 L30,0" stroke="#8a5a36" stroke-width="5" stroke-linecap="round"/>` },
@@ -230,6 +257,8 @@ const SPOTS = [
 // ——— звук: короткие ноты WebAudio, без синтеза речи
 let ac = null, muted = false;
 function audio() {
+  // iPhone: звук игры слышен, даже если включён беззвучный режим
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
   if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } }
   if (ac.state === 'suspended') ac.resume();
   return ac;
@@ -249,6 +278,28 @@ const sfx = {
   magic: () => { tone(220, 1.4, 'sine', 0.08, 0, 880); for (let i = 0; i < 12; i++) tone(1000 + Math.random() * 1400, 0.18, 'sine', 0.05, 0.1 + i * 0.09); },
   card: () => [784, 988, 1175, 1568].forEach((f, i) => tone(f, 0.3, 'sine', 0.09, i * 0.07)),
 };
+
+// ——— озвучка: файлы из assets/voice (делает tools/voice.py), играем через WebAudio — так работает и на iPhone
+let VOICE = {}, vtoken = 0, vsrc = null;
+const vbuf = new Map();
+fetch('assets/voice/index.json').then((r) => r.json()).then((j) => (VOICE = j)).catch(() => {});
+function loadVoice(f) {
+  if (!vbuf.has(f)) vbuf.set(f, fetch('assets/voice/' + f).then((r) => r.arrayBuffer())
+    .then((b) => new Promise((ok, no) => audio().decodeAudioData(b, ok, no))));
+  return vbuf.get(f);
+}
+function preloadVoices() { Object.values(VOICE).forEach((f) => loadVoice(f).catch(() => {})); }
+function stopVoice() { vtoken++; if (vsrc) { try { vsrc.stop(); } catch (e) {} vsrc = null; } }
+async function playVoice(key) {
+  stopVoice();
+  const f = VOICE[key], my = vtoken;
+  if (!f || muted || !audio()) return;
+  try {
+    const buf = await loadVoice(f);
+    if (my !== vtoken || muted) return;
+    const src = ac.createBufferSource(); src.buffer = buf; src.connect(ac.destination); src.start(); vsrc = src;
+  } catch (e) {}
+}
 
 // ——— герои на сцене
 function actor(id, href, x, y, s = 1) {
@@ -290,6 +341,7 @@ const CAST = {
   bonya: { name: 'Боня', color: '#b8742e', vb: '3 -63 36 36' },
   dad: { name: 'Папа Серёжа', color: '#3f6fa8', vb: '-22 -167 44 44' },
   mom: { name: 'Мама Вика', color: '#8a3e6a', vb: '-21 -161 42 42' },
+  owl: { name: 'Тётушка Сова', color: '#7a5a2e', vb: '-24 -80 48 48' },
   story: { name: 'Сказка', color: '#9a6a1e', vb: '-30 -30 60 60', href: 'ch-star' },
 };
 let advance = null;
@@ -297,11 +349,13 @@ let typing = null;
 function say(who, text) {
   const c = CAST[who];
   const box = $('#dialog'), av = $('#avatar'), line = $('#line');
+  $('#hint').classList.add('hidden');
   box.classList.remove('hidden');
   av.setAttribute('viewBox', c.vb);
   av.innerHTML = `<use href="#${c.href || 'ch-' + who}"/>`;
   $('#who').textContent = c.name; $('#who').style.color = c.color;
   line.textContent = '';
+  playVoice(who + '|' + text);
   let i = 0;
   return new Promise((resolve) => {
     clearInterval(typing);
@@ -310,7 +364,7 @@ function say(who, text) {
     advance = () => {
       if (performance.now() - opened < 250) return;
       if (typing) { clearInterval(typing); typing = null; line.textContent = text; return; }
-      advance = null; sfx.tap(); resolve();
+      advance = null; stopVoice(); sfx.tap(); resolve();
     };
   });
 }
@@ -329,12 +383,22 @@ function bubble(x, y, text) {
   setTimeout(() => { g.classList.add('fadeout'); setTimeout(() => g.remove(), 600); }, 1900);
 }
 
-// ——— глава 1
-let stesha, bonya, found = 0, busy = false, playing = false, glintTimer = null;
+// ——— общее состояние главы
+let stesha, bonya, dad, mom, busy = false, playing = false, timers = [], raf = 0;
+function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+function resetChapter() {
+  timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf);
+  playing = false; busy = false; advance = null; clearInterval(typing); typing = null; stopVoice();
+  hint(''); hideDialog(); actorsY.clear();
+  $('#flash').classList.remove('on');
+}
+function setWorld(html) { $('#world').innerHTML = html; fit(); }
 
-function setupScene() {
-  $('#defs').innerHTML = DEFS;
-  $('#world').innerHTML = buildScene();
+// ═══════════ Глава 1. Светящийся камень
+let found = 0;
+function setupCh1() {
+  found = 0; SPOTS.forEach((s) => (s.done = false));
+  setWorld(buildScene());
   const spots = $('#spots');
   SPOTS.forEach((s) => {
     const g = document.createElementNS(NS, 'g');
@@ -347,6 +411,20 @@ function setupScene() {
   });
   stesha = actor('a-stesha', 'ch-stesha', 150, 528);
   bonya = actor('a-bonya', 'ch-bonya', 206, 530, 0.95);
+}
+
+async function runCh1() {
+  await say('story', 'Однажды в пятницу Стеша, папа Серёжа, мама Вика и собачка Боня приехали на дачу');
+  await say('dad', 'Кто хочет шашлык? Через полчаса всё будет готово!');
+  await say('mom', 'А я пока вытряхну пледы. Стеша, погуляй с Боней в саду');
+  await say('stesha', 'Боня, гулять!');
+  await walk(bonya, 186, 520, 500); face(bonya, 1);
+  await say('story', 'Вдруг Боня замерла и начала принюхиваться. В саду что-то спрятано!');
+  await say('story', 'Помоги Боне: нажимай на кусты и предметы в саду');
+  hideDialog();
+  hint('Найди светящийся камень');
+  playing = true;
+  later(() => { const gl = $('#spot-bushR .glint'); if (gl) gl.style.display = ''; }, 12000);
 }
 
 async function search(s, g) {
@@ -373,7 +451,7 @@ async function search(s, g) {
 }
 
 async function foundStone(s, it) {
-  playing = false; clearTimeout(glintTimer); hint('');
+  playing = false; timers.forEach(clearTimeout); hint('');
   sfx.find();
   await wait(800);
   await say('stesha', 'Ух ты… Камень светится!');
@@ -386,53 +464,269 @@ async function foundStone(s, it) {
   await walk(stesha, s.x - 40, s.y + 2, 700);
   face(stesha, 1);
   it.classList.add('fadeout');
-  sfx.magic();
-  $('#flash').classList.add('on');
-  await wait(700);
-  $('#flash').classList.remove('on');
-  await wait(500);
+  await magicFlash();
   await say('bonya', 'Стеша… Стеш! Ты меня слышишь?');
   await say('stesha', 'Боня?! Ты разговариваешь?!');
-  await say('bonya', 'Сам в шоке! Слушай, а шашлык уже готов?');
+  await say('bonya', 'Сама в шоке! Слушай, а шашлык уже готов?');
   await say('stesha', 'Боня! Камень тянет меня куда-то…');
   hideDialog();
-  // портал между деревьями
   sfx.magic();
   const p = $('#portal'); p.style.opacity = 1; p.style.transform = 'scale(1)';
   walk(stesha, 196, 530, 1200);
   await walk(bonya, 250, 524, 1000);
-  face(stesha, 1);
-  face(bonya, -1);
+  face(stesha, 1); face(bonya, -1);
   await wait(900);
   await say('bonya', 'Смотри! Между деревьями — дверь!');
   await say('story', 'Так началось их приключение в волшебном лесу…');
   await say('story', 'Но об этом — в следующей главе');
   hideDialog();
-  finish();
 }
 
-function finish() {
-  document.body.classList.remove('playing');
-  $('#end').classList.remove('hidden');
-  localStorage.setItem('stesha.ch1', '1');
+async function magicFlash() {
+  sfx.magic();
+  $('#flash').classList.add('on');
+  await wait(700);
+  $('#flash').classList.remove('on');
+  await wait(500);
 }
 
-async function start() {
-  audio();
-  $('#title').classList.add('hidden');
-  document.body.classList.add('playing');
-  await wait(400);
-  await say('story', 'Однажды в пятницу Стеша, папа Серёжа, мама Вика и собачка Боня приехали на дачу');
-  await say('dad', 'Кто хочет шашлык? Через полчаса всё будет готово!');
-  await say('mom', 'А я пока вытряхну пледы. Стеша, погуляй с Боней в саду');
-  await say('stesha', 'Боня, гулять!');
-  await walk(bonya, 186, 520, 500); face(bonya, 1);
-  await say('story', 'Вдруг Боня замер и начал принюхиваться. В саду что-то спрятано!');
-  await say('story', 'Помоги Боне: нажимай на кусты и предметы в саду');
+// ═══════════ Глава 2. Волшебный лес
+// фонари вдоль тропинки: чем дальше, тем меньше
+const LAMPS = [[112, 612], [256, 572], [122, 514], [240, 476], [146, 436], [220, 404], [168, 376]];
+const FLY_TOTAL = LAMPS.length;
+let flies = [], caught = 0, sneezed = false;
+
+function lamp(i, x, y) {
+  const s = 0.45 + ((y - 352) / 288) * 0.65;
+  return `<g class="lamp" id="lamp-${i}" transform="translate(${x},${y}) scale(${s})">
+    <circle class="halo" cy="-52" r="30" fill="url(#g-halo)"/>
+    <rect x="-2" y="-46" width="4" height="46" fill="#2a2230"/>
+    <path d="M-8,-46 H8 L6,-62 H-6Z" fill="#2a2230"/>
+    <circle class="glass" cy="-54" r="6"/>
+    <path d="M-9,-62 H9 L0,-70Z" fill="#2a2230"/>
+  </g>`;
+}
+
+function buildForest() {
+  let stars = '';
+  for (let i = 0; i < 46; i++) {
+    const x = (i * 97) % 360, y = -580 + ((i * 173) % 760), r = 0.5 + (i % 3) * 0.45;
+    stars += `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${0.35 + (i % 4) * 0.15}"/>`;
+  }
+  let far = '', mid = '';
+  for (let x = -12, i = 0; x < 380; x += 22, i++) { const h = 60 + ((i * 41) % 40); far += `<path d="M${x},${362 - h} L${x - h * 0.3},364 L${x + h * 0.3},364Z" fill="#26395a"/>`; }
+  for (let x = 4, i = 0; x < 380; x += 52, i++) { const h = 120 + ((i * 53) % 50); mid += `<path d="M${x},${372 - h} L${x - h * 0.24},374 L${x + h * 0.24},374Z" fill="#1c2c44"/>`; }
+  const mush = [[40, 470], [300, 560], [80, 540], [326, 440], [196, 628], [28, 620]].map(([x, y], i) =>
+    `<g transform="translate(${x},${y}) scale(${0.8 + (i % 3) * 0.2})"><circle cy="-8" r="18" fill="url(#g-mush)" class="glow"/>
+     <rect x="-1.6" y="-8" width="3.2" height="8" fill="#e6f3f5"/><path d="M-7,-8 Q0,-18 7,-8Z" fill="#6fd6e8"/>
+     <rect x="5" y="-5" width="2.4" height="5" fill="#e6f3f5"/><path d="M2,-5 Q6.2,-11 10.4,-5Z" fill="#9b8cf0"/></g>`).join('');
+  return `
+  <rect y="-700" width="360" height="1340" fill="#141130"/>
+  <rect width="360" height="640" fill="url(#g-night)"/>
+  ${stars}
+  <circle cx="84" cy="150" r="56" fill="url(#g-moon)"/><circle cx="84" cy="150" r="20" fill="#fff4d0"/>
+  <circle cx="78" cy="146" r="3" fill="#efe0b4"/><circle cx="91" cy="156" r="4" fill="#efe0b4"/>
+  ${far}${mid}
+  <rect y="356" width="360" height="284" fill="url(#g-floor)"/>
+  <path id="trail" d="M120,640 C168,566 100,486 168,410 L184,352 L194,352 C206,420 262,490 214,566 C200,600 246,640 252,640Z" fill="#e8d6a0" opacity=".22"/>
+  ${mush}
+  <g id="portal2" class="portal" style="opacity:1;transform:scale(1)">
+    <ellipse cx="54" cy="560" rx="26" ry="40" fill="url(#g-portal)"/>
+    <g class="spin"><path d="M54,522 Q76,560 54,598 Q32,560 54,522" fill="none" stroke="#fff" stroke-width="1.5" opacity=".7"/></g>
+  </g>
+  <g transform="translate(298,512)">
+    <path d="M-24,0 V-30 H24 V0Z" fill="#4a3424"/><ellipse cy="-30" rx="24" ry="8" fill="#8a6a48"/>
+    <ellipse cy="-30" rx="14" ry="4.5" fill="none" stroke="#6e5238"/>
+    <g transform="translate(0,-32)"><use href="#ch-owl"/></g>
+  </g>
+  ${LAMPS.map(([x, y], i) => lamp(i, x, y)).join('')}
+  <path d="M-30,640 L-30,-700 L20,-700 Q18,300 26,560 Q30,620 58,640Z" fill="#0d1620"/>
+  <path d="M390,640 L390,-700 L342,-700 Q346,300 336,560 Q330,620 304,640Z" fill="#0d1620"/>
+  <g id="items"></g><g id="actors"></g><g id="flies"></g><g id="fx"></g>`;
+}
+
+function setupCh2() {
+  caught = 0; sneezed = false; flies = [];
+  setWorld(buildForest());
+  stesha = actor('a-stesha', 'ch-stesha', 70, 582);
+  bonya = actor('a-bonya', 'ch-bonya', 84, 588, 0.95);
+  stesha.el.style.opacity = 0; bonya.el.style.opacity = 0;
+}
+
+async function runCh2() {
+  $('#flash').classList.add('on'); sfx.magic();
+  await wait(500);
+  stesha.el.style.opacity = 1; bonya.el.style.opacity = 1;
+  $('#flash').classList.remove('on');
+  walk(stesha, 150, 566, 1000);
+  await walk(bonya, 206, 572, 1000);
+  const p = $('#portal2'); p.style.opacity = 0; p.style.transform = 'scale(.2)';
+  face(stesha, 1); face(bonya, 1);
+  await say('story', 'Стеша и Боня шагнули в дверь между деревьями… и оказались в волшебном лесу');
+  await say('bonya', 'Ого! Пахнет приключениями. И немножко грибами');
+  await say('owl', 'Ух-ху! Гости из большого мира! Я — Тётушка Сова');
+  await say('owl', 'У нас беда: кто-то унёс волшебную звезду, которая исполняет добрые желания');
+  await say('owl', 'Без неё в лесу гаснут фонари, и тропинку совсем не видно');
+  await say('stesha', 'Мы поможем! Правда, Боня?');
+  await say('bonya', 'Конечно! А что надо делать?');
+  await say('owl', 'Поймайте светлячков. Они зажгут фонари на тропинке');
   hideDialog();
-  hint('Найди светящийся камень');
+  for (let i = 0; i < FLY_TOTAL - 1; i++) spawnFly(i);
+  hint(`Лови светлячков: 0 из ${FLY_TOTAL}`);
   playing = true;
-  glintTimer = setTimeout(() => { const gl = $('#spot-bushR .glint'); if (gl) gl.style.display = ''; }, 12000);
+  let t0 = performance.now();
+  const loop = (t) => { moveFlies((t - t0) / 1000); raf = requestAnimationFrame(loop); };
+  raf = requestAnimationFrame(loop);
+}
+
+function spawnFly(i) {
+  const g = document.createElementNS(NS, 'g');
+  g.classList.add('fly');
+  g.innerHTML = `<g class="glow"><use href="#it-fly"/></g><circle r="30" fill="transparent"/>`;
+  const f = {
+    el: g, cx: 70 + ((i * 71) % 220), cy: 420 + ((i * 53) % 160), ax: 26 + (i % 3) * 14, ay: 16 + (i % 2) * 14,
+    w1: 0.5 + (i % 4) * 0.16, w2: 0.8 + (i % 3) * 0.2, p: i * 1.7, caught: false,
+  };
+  g.addEventListener('pointerdown', (e) => { e.stopPropagation(); catchFly(f); });
+  $('#flies').appendChild(g);
+  flies.push(f);
+  return f;
+}
+function moveFlies(t) {
+  flies.forEach((f) => {
+    if (f.caught || f.pinned) return;
+    f.x = f.cx + f.ax * Math.sin(t * f.w1 + f.p); f.y = f.cy + f.ay * Math.sin(t * f.w2 + f.p * 1.3);
+    f.el.style.transform = `translate(${f.x}px,${f.y}px)`;
+  });
+}
+
+async function catchFly(f) {
+  if (!playing || f.caught) return;
+  f.caught = true;
+  const i = caught++;
+  tone(880 + i * 90, 0.18, 'triangle', 0.1); tone(1320 + i * 120, 0.22, 'sine', 0.06, 0.08);
+  hint(`Лови светлячков: ${caught} из ${FLY_TOTAL}`);
+  await flyToLamp(f, i);
+  if (caught === 3 && !sneezed) return sneeze();
+  if (caught === FLY_TOTAL) return trailLit();
+}
+async function flyToLamp(f, i) {
+  const [x, y] = LAMPS[i], s = 0.45 + ((y - 352) / 288) * 0.65;
+  f.el.style.transition = 'transform .9s cubic-bezier(.5,0,.3,1)';
+  f.el.style.transform = `translate(${x}px,${y - 54 * s}px) scale(.6)`;
+  await wait(900);
+  f.el.remove();
+  $('#lamp-' + i).classList.add('lit');
+  tone(660 + i * 70, 0.3, 'sine', 0.07);
+}
+
+// смешная сцена: светлячок садится Боне на нос
+async function sneeze() {
+  sneezed = true; playing = false;
+  await wait(300);
+  const f = spawnFly(FLY_TOTAL);
+  f.pinned = true; f.caught = true;
+  const nose = () => [bonya.x + 22 * bonya.face, bonya.y - 40];
+  f.el.style.transform = `translate(${bonya.x + 80}px,${bonya.y - 110}px)`;
+  f.el.getBoundingClientRect();
+  f.el.style.transition = 'transform 1.4s ease-in-out';
+  const [nx, ny] = nose();
+  f.el.style.transform = `translate(${nx}px,${ny}px) scale(.8)`;
+  await wait(1500);
+  await say('bonya', 'Ой… щекотно… а-а-а…');
+  hideDialog();
+  bubble(bonya.x + 10, bonya.y - 58, 'Апчхи!');
+  tone(1200, 0.05, 'square', 0.05); tone(300, 0.25, 'sawtooth', 0.06, 0.08, 120);
+  const hop = bonya.el.querySelector('.hopper'); hop.classList.add('hop'); await wait(600); hop.classList.remove('hop');
+  await say('bonya', 'Он сел мне прямо на нос! Это считается?');
+  await say('stesha', 'Считается! Боня, ты умница');
+  hideDialog();
+  caught++;
+  hint(`Лови светлячков: ${caught} из ${FLY_TOTAL}`);
+  await flyToLamp(f, caught - 1);
+  playing = true;
+}
+
+async function trailLit() {
+  playing = false; cancelAnimationFrame(raf); hint('');
+  sfx.find();
+  $('#trail').style.transition = 'opacity 1.5s'; $('#trail').style.opacity = '.55';
+  await wait(1200);
+  await say('story', 'Все фонари зажглись, и тропинка засияла!');
+  hideDialog();
+  // родители приходят через ту же дверь
+  sfx.magic();
+  const p = $('#portal2'); p.style.opacity = 1; p.style.transform = 'scale(1)';
+  await wait(900);
+  dad = actor('a-dad', 'ch-dad', 54, 600, 0.78);
+  mom = actor('a-mom', 'ch-mom', 54, 600, 0.76);
+  dad.el.style.opacity = 0; mom.el.style.opacity = 0;
+  await wait(50);
+  dad.el.style.opacity = 1;
+  await walk(dad, 92, 626, 800);
+  mom.el.style.opacity = 1;
+  await walk(mom, 262, 626, 1300);
+  face(mom, -1); face(dad, 1);
+  p.style.opacity = 0; p.style.transform = 'scale(.2)';
+  await say('dad', 'Стеша! Боня! Вот вы где! Мы вас по всему саду искали');
+  await say('mom', 'Какой красивый лес… Подождите. А почему Боня светится?');
+  await say('bonya', 'Это светлячок. Здравствуйте, мама Вика! Шашлык взяли?');
+  await say('mom', 'Серёжа… Наша собака разговаривает');
+  await say('dad', 'Ха! Даже здесь про шашлык помнит. Значит, точно наша Боня');
+  await say('owl', 'Звезду унесли за быструю реку, к Туманной горе. Идите по светлой тропинке');
+  await say('stesha', 'Пап, мам, пойдёмте вместе!');
+  await say('story', 'И вся семья отправилась в путь. А впереди шумела быстрая река…');
+  hideDialog();
+}
+
+// ═══════════ главы, меню и награды
+const CHAPTERS = [
+  { title: 'Светящийся камень', setup: setupCh1, run: runCh1, card: ['assets/cards/bonya-2.jpg', 'Настоящая Боня', 'Боня в траве'], head: 'Ты нашла карточку!' },
+  { title: 'Волшебный лес', setup: setupCh2, run: runCh2, card: ['assets/cards/bonya-1.jpg', 'Боня гуляет по снегу', 'Боня в зимнем комбинезоне'], head: 'Новая карточка!' },
+];
+const SOON = 'Глава 3 «Папин мост» — скоро';
+const done = (n) => localStorage.getItem('stesha.ch' + n) === '1';
+let current = 0;
+
+async function playChapter(n) {
+  current = n;
+  preloadVoices();
+  resetChapter();
+  $('#title').classList.add('hidden'); $('#end').classList.add('hidden');
+  document.body.classList.add('playing');
+  CHAPTERS[n - 1].setup();
+  await wait(400);
+  await CHAPTERS[n - 1].run();
+}
+// главы заканчиваются по-разному, поэтому финал вызывают сами главы через onChapterEnd
+function finish(n) {
+  document.body.classList.remove('playing');
+  localStorage.setItem('stesha.ch' + n, '1');
+  const c = CHAPTERS[n - 1];
+  $('#end-kicker').textContent = `Глава ${n} пройдена`;
+  $('#end-head').textContent = c.head;
+  $('#card').classList.remove('open');
+  $('#card-img').src = c.card[0]; $('#card-img').alt = c.card[2];
+  $('#card-cap').textContent = c.card[1];
+  const next = CHAPTERS[n];
+  $('#next').classList.toggle('hidden', !next);
+  if (next) $('#next').textContent = `Дальше: глава ${n + 1}`;
+  $('#soon').classList.toggle('hidden', !!next);
+  $('#soon').textContent = SOON;
+  $('#end').classList.remove('hidden');
+}
+function showTitle() {
+  resetChapter();
+  document.body.classList.remove('playing');
+  $('#end').classList.add('hidden');
+  const first = CHAPTERS.findIndex((_, i) => !done(i + 1));
+  const go = first < 0 ? 1 : first + 1;
+  $('#start').textContent = go === 1 && !done(1) ? 'Начать сказку' : `Глава ${go}. ${CHAPTERS[go - 1].title}`;
+  $('#start').dataset.ch = go;
+  $('#chapters').innerHTML = CHAPTERS.map((c, i) =>
+    `<button class="chip${done(i + 1) ? ' done' : ''}" data-ch="${i + 1}">${done(i + 1) ? '✓ ' : ''}Глава ${i + 1}. ${c.title}</button>`).join('');
+  $('#title').classList.remove('hidden');
+  setupCh1();
 }
 
 // сцена всегда во всю ширину; на высоких экранах (iPhone) сверху добавляется небо
@@ -443,12 +737,22 @@ function fit() {
 addEventListener('resize', fit);
 
 // ——— запуск
-setupScene();
-fit();
+$('#defs').innerHTML = DEFS;
+// глава 1 заканчивается после foundStone, глава 2 — после trailLit
+const _foundStone = foundStone; foundStone = async (...a) => { await _foundStone(...a); finish(1); };
+const _trailLit = trailLit; trailLit = async () => { await _trailLit(); finish(2); };
+
 $('#stage').addEventListener('click', () => { if (advance) advance(); });
-$('#start').addEventListener('click', (e) => { e.stopPropagation(); sfx.tap(); start(); });
-$('#again').addEventListener('click', () => location.reload());
+$('#start').addEventListener('click', (e) => { e.stopPropagation(); audio(); sfx.tap(); playChapter(+e.currentTarget.dataset.ch); });
+$('#chapters').addEventListener('click', (e) => { const b = e.target.closest('[data-ch]'); if (!b) return; e.stopPropagation(); audio(); sfx.tap(); playChapter(+b.dataset.ch); });
+$('#next').addEventListener('click', (e) => { e.stopPropagation(); sfx.tap(); playChapter(current + 1); });
+$('#again').addEventListener('click', (e) => { e.stopPropagation(); sfx.tap(); playChapter(current); });
+$('#menu').addEventListener('click', (e) => { e.stopPropagation(); sfx.tap(); showTitle(); });
 $('#card').addEventListener('click', (e) => { const c = e.currentTarget; if (!c.classList.contains('open')) sfx.card(); c.classList.toggle('open'); });
-$('#mute').addEventListener('click', (e) => { e.stopPropagation(); muted = !muted; e.currentTarget.classList.toggle('off', muted); });
-// для проверки: ?step=end — сразу финальный экран
-if (new URLSearchParams(location.search).get('step') === 'end') { $('#title').classList.add('hidden'); finish(); }
+$('#mute').addEventListener('click', (e) => { e.stopPropagation(); muted = !muted; if (muted) stopVoice(); e.currentTarget.classList.toggle('off', muted); });
+
+showTitle();
+fit();
+// для проверки: ?end=N — сразу финал главы N
+const qEnd = +new URLSearchParams(location.search).get('end');
+if (qEnd) { $('#title').classList.add('hidden'); current = qEnd; finish(qEnd); }

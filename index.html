@@ -6,8 +6,21 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#2b2140">
+<meta name="description" content="Сказка-игра для телефона: Стеша и собачка Боня ищут волшебную звезду. С озвучкой">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Стеша и Боня: тайна волшебного леса">
+<meta property="og:description" content="Сказка-игра для телефона: Стеша и собачка Боня ищут волшебную звезду. С озвучкой">
+<meta property="og:url" content="https://kuznetsov-photo-art.github.io/stesha-bonya/">
+<meta property="og:image" content="https://kuznetsov-photo-art.github.io/stesha-bonya/assets/og.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Стеша, собачка Боня и Тётушка Сова у волшебной двери">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kuznetsov-photo-art.github.io/stesha-bonya/assets/og.jpg?v=2">
+<link rel="canonical" href="https://kuznetsov-photo-art.github.io/stesha-bonya/">
 <title>Стеша и Боня: тайна волшебного леса</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <div id="stage">
@@ -34,26 +47,27 @@
       <h1>Стеша и Боня</h1>
       <div class="sub">Тайна волшебного леса</div>
       <svg class="hero" viewBox="-110 -170 220 180"><use href="#ch-stesha" transform="translate(-35,0)"/><use href="#ch-bonya" transform="translate(55,0) scale(1.25)"/></svg>
-      <div class="chapter">Глава 1. Светящийся камень</div>
-      <button id="start" class="btn">Начать сказку</button>
+      <button id="start" class="btn" data-ch="1">Начать сказку</button>
+      <div id="chapters" class="chapters"></div>
     </div>
   </div>
 
   <div id="end" class="screen hidden">
     <div class="tbox">
-      <div class="kicker">Глава 1 пройдена</div>
-      <h2>Ты нашла карточку!</h2>
+      <div class="kicker" id="end-kicker">Глава 1 пройдена</div>
+      <h2 id="end-head">Ты нашла карточку!</h2>
       <div class="card" id="card">
         <div class="face back"><div class="star">★</div><div>Нажми, чтобы открыть</div></div>
-        <div class="face front"><img src="assets/cards/bonya-2.jpg" alt="Боня в траве"><div class="cap">Настоящая Боня</div></div>
+        <div class="face front"><img id="card-img" src="assets/cards/bonya-2.jpg" alt="Боня в траве"><div class="cap" id="card-cap">Настоящая Боня</div></div>
       </div>
-      <div class="soon">Глава 2 «Волшебный лес» — скоро</div>
-      <button id="again" class="btn ghost">Сыграть ещё раз</button>
+      <button id="next" class="btn">Дальше: глава 2</button>
+      <div class="soon hidden" id="soon"></div>
+      <div class="row"><button id="again" class="btn ghost">Ещё раз</button><button id="menu" class="btn ghost">Меню</button></div>
     </div>
   </div>
 
   <button id="mute" class="mute" aria-label="Звук">♪</button>
 </div>
-<script src="game.js"></script>
+<script src="game.js?v=2"></script>
 </body>
 </html>
