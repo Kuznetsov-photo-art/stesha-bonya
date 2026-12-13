@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#2b2140">
+<title>Стеша и Боня: тайна волшебного леса</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <svg id="scene" viewBox="0 0 360 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs id="defs"></defs>
+    <g id="world"></g>
+  </svg>
+
+  <div id="hint" class="hidden"></div>
+  <div id="flash"></div>
+
+  <div id="dialog" class="hidden" role="dialog" aria-live="polite">
+    <svg class="avatar" id="avatar" viewBox="0 0 60 60"></svg>
+    <div class="dtext">
+      <div class="who" id="who"></div>
+      <div class="line" id="line"></div>
+    </div>
+    <div class="next">▸</div>
+  </div>
+
+  <div id="title" class="screen">
+    <div class="tbox">
+      <div class="kicker">Сказка-игра</div>
+      <h1>Стеша и Боня</h1>
+      <div class="sub">Тайна волшебного леса</div>
+      <svg class="hero" viewBox="-110 -170 220 180"><use href="#ch-stesha" transform="translate(-35,0)"/><use href="#ch-bonya" transform="translate(55,0) scale(1.25)"/></svg>
+      <div class="chapter">Глава 1. Светящийся камень</div>
+      <button id="start" class="btn">Начать сказку</button>
+    </div>
+  </div>
+
+  <div id="end" class="screen hidden">
+    <div class="tbox">
+      <div class="kicker">Глава 1 пройдена</div>
+      <h2>Ты нашла карточку!</h2>
+      <div class="card" id="card">
+        <div class="face back"><div class="star">★</div><div>Нажми, чтобы открыть</div></div>
+        <div class="face front"><img src="assets/cards/bonya-2.jpg" alt="Боня в траве"><div class="cap">Настоящая Боня</div></div>
+      </div>
+      <div class="soon">Глава 2 «Волшебный лес» — скоро</div>
+      <button id="again" class="btn ghost">Сыграть ещё раз</button>
+    </div>
+  </div>
+
+  <button id="mute" class="mute" aria-label="Звук">♪</button>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
