@@ -158,6 +158,12 @@ const DEFS = `
 </g>
 <g id="it-fly"><circle r="11" fill="url(#g-fly)"/><circle r="2.6" fill="#fffbd0"/><ellipse cx="-2.5" cy="-2.5" rx="2.6" ry="1.4" fill="#ffffff" opacity=".55" transform="rotate(-30)"/></g>
 
+<linearGradient id="g-dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fa6e8"/><stop offset=".45" stop-color="#f3c4d2"/><stop offset=".62" stop-color="#ffe2b6"/></linearGradient>
+<linearGradient id="g-river" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb7dc"/><stop offset="1" stop-color="#3f86b8"/></linearGradient>
+<linearGradient id="g-bank" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ccc6a"/><stop offset="1" stop-color="#5f9a43"/></linearGradient>
+<clipPath id="c-river"><rect y="404" width="360" height="132"/></clipPath>
+<g id="it-scale"><circle cy="-10" r="18" fill="url(#g-halo)" class="glow"/><path d="M0,-22 Q12,-12 8,-2 Q0,4 -8,-2 Q-12,-12 0,-22Z" fill="#f2c13a" stroke="#c98a1e" stroke-width="1.2"/><path d="M-3,-16 Q0,-8 -4,-3" stroke="#fff6c8" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>
+
 <g id="ch-star">
   <circle r="30" fill="#ffe9c9"/>
   <path d="M0,-17 L5,-5.5 L17,-5 L7.5,3 L11,15 L0,8 L-11,15 L-7.5,3 L-17,-5 L-5,-5.5Z" fill="#ffc94a" stroke="#e9a23a" stroke-width="1.5" stroke-linejoin="round"/>
@@ -282,9 +288,9 @@ const sfx = {
 // ——— озвучка: файлы из assets/voice (делает tools/voice.py), играем через WebAudio — так работает и на iPhone
 let VOICE = {}, vtoken = 0, vsrc = null;
 const vbuf = new Map();
-fetch('assets/voice/index.json').then((r) => r.json()).then((j) => (VOICE = j)).catch(() => {});
+fetch('assets/voice/index.json?v=3').then((r) => r.json()).then((j) => (VOICE = j)).catch(() => {});
 function loadVoice(f) {
-  if (!vbuf.has(f)) vbuf.set(f, fetch('assets/voice/' + f).then((r) => r.arrayBuffer())
+  if (!vbuf.has(f)) vbuf.set(f, fetch('assets/voice/' + f + '?v=3').then((r) => r.arrayBuffer())
     .then((b) => new Promise((ok, no) => audio().decodeAudioData(b, ok, no))));
   return vbuf.get(f);
 }
@@ -307,19 +313,20 @@ function actor(id, href, x, y, s = 1) {
   g.id = id; g.classList.add('mover');
   g.innerHTML = `<g class="hopper"><g class="flipx"><use href="#${href}" transform="scale(${s})"/></g></g>`;
   $('#actors').appendChild(g);
-  const a = { el: g, x, y, face: 1, s };
+  const a = { el: g, x, y, face: 1, s, k: 1 };
   place(a, x, y, true);
   return a;
 }
 function place(a, x, y, instant) {
   if (instant) a.el.style.transition = 'none';
   a.x = x; a.y = y;
-  a.el.style.transform = `translate(${x}px,${y}px)`;
+  a.el.style.transform = `translate(${x}px,${y}px) scale(${a.k || 1})`;
   if (instant) { a.el.getBoundingClientRect(); a.el.style.transition = ''; }
   sortActors();
 }
 function face(a, dir) { a.face = dir; a.el.querySelector('.flipx').style.transform = `scaleX(${dir})`; }
-async function walk(a, x, y, ms = 1000) {
+async function walk(a, x, y, ms = 1000, k) {
+  if (k) a.k = k;
   if (Math.abs(x - a.x) > 2) face(a, x > a.x ? 1 : -1);
   a.el.style.transitionDuration = ms + 'ms';
   a.el.querySelector('.hopper').classList.add('hop');
@@ -679,12 +686,220 @@ async function trailLit() {
   hideDialog();
 }
 
+// ═══════════ Глава 3. Папин мост
+// доски моста: от нашего берега к дальнему, дальние — уже (перспектива)
+const SLOTS = [[180, 516, 108], [180, 490, 98], [180, 464, 90], [180, 438, 82]];
+const LOGS0 = [[88, 606, -10], [176, 598, 6], [262, 612, -4], [318, 598, 10]];
+let logs = [], placed = 0, splashed = false;
+
+function buildRiver() {
+  let waves = '';
+  for (let i = 0; i < 9; i++) {
+    const y = 414 + i * 13, w = 0.5 + i * 0.06;
+    waves += `<path class="wave w${i % 3}" d="M-40,${y} q10,-${3 * w} 20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0"
+      fill="none" stroke="#e6f6ff" stroke-width="${0.8 + i * 0.12}" opacity="${0.35 + i * 0.04}"/>`;
+  }
+  let pines = '';
+  for (let x = -10, i = 0; x < 380; x += 20, i++) { const h = 26 + ((i * 37) % 22); pines += `<path d="M${x},${404 - h} L${x - h * 0.3},406 L${x + h * 0.3},406Z" fill="${i % 2 ? '#4f7f63' : '#5c8e6c'}"/>`; }
+  return `
+  <rect y="-700" width="360" height="1340" fill="#8fa6e8"/>
+  <rect width="360" height="640" fill="url(#g-dawn)"/>
+  <g fill="#fff" opacity=".7"><ellipse cx="60" cy="-60" rx="34" ry="11"/><ellipse cx="280" cy="40" rx="30" ry="9"/><ellipse cx="90" cy="150" rx="26" ry="8"/></g>
+  <path d="M60,372 L150,190 L178,214 L205,168 L300,372Z" fill="#8a7fb4"/>
+  <path d="M150,190 L178,214 L205,168 L222,206 L190,232 L160,212Z" fill="#f2eefc"/>
+  <g class="mist"><ellipse cx="120" cy="300" rx="90" ry="16" fill="#fff" opacity=".55"/><ellipse cx="250" cy="330" rx="100" ry="18" fill="#fff" opacity=".5"/><ellipse cx="180" cy="250" rx="60" ry="10" fill="#fff" opacity=".45"/></g>
+  <path d="M0,360 Q90,340 180,356 Q270,340 360,358 V408 H0Z" fill="#7fb07a"/>
+  ${pines}
+  <rect y="404" width="360" height="132" fill="url(#g-river)"/>
+  <g clip-path="url(#c-river)">${waves}</g>
+  <path d="M0,520 Q60,512 120,524 Q180,532 240,520 Q300,512 360,524 V640 H0Z" fill="url(#g-bank)"/>
+  <path d="M0,520 Q60,512 120,524 Q180,532 240,520 Q300,512 360,524" fill="none" stroke="#c9b07a" stroke-width="5"/>
+  <g fill="#7a6a5a"><ellipse cx="30" cy="532" rx="10" ry="5"/><ellipse cx="336" cy="536" rx="12" ry="5"/><ellipse cx="96" cy="470" rx="9" ry="4" fill="#8a8aa0"/><ellipse cx="272" cy="456" rx="11" ry="4.5" fill="#8a8aa0"/></g>
+  <g id="bridge">
+    <path d="M126,530 L150,404 M234,530 L210,404" stroke="#6b4a32" stroke-width="3" opacity=".9"/>
+    <rect x="122" y="506" width="9" height="30" rx="2" fill="#6b4a32"/><rect x="229" y="506" width="9" height="30" rx="2" fill="#6b4a32"/>
+    <rect x="146" y="396" width="6" height="18" rx="2" fill="#6b4a32"/><rect x="208" y="396" width="6" height="18" rx="2" fill="#6b4a32"/>
+    ${SLOTS.map(([x, y, w], i) => `<rect class="slot" id="slot-${i}" x="${x - w / 2}" y="${y - 6}" width="${w}" height="12" rx="3"/>`).join('')}
+  </g>
+  <g id="farbank"></g>
+  <g id="items"></g><g id="actors"></g><g id="logs"></g><g id="fx"></g>`;
+}
+
+function logArt() {
+  return `<rect x="-35" y="-7" width="70" height="14" rx="7" fill="#a0713f"/><rect x="-35" y="-7" width="70" height="5" rx="2.5" fill="#b98550"/>
+    <path d="M-18,-2 h10 M4,2 h12" stroke="#7d5530" stroke-width="1.2" stroke-linecap="round"/>
+    <ellipse cx="35" cy="0" rx="4.5" ry="7" fill="#d8b07a"/><ellipse cx="35" cy="0" rx="2" ry="3.4" fill="none" stroke="#a0713f"/>`;
+}
+
+function setupCh3() {
+  placed = 0; splashed = false; logs = [];
+  setWorld(buildRiver());
+  dad = actor('a-dad', 'ch-dad', 262, 556, 0.8);
+  mom = actor('a-mom', 'ch-mom', 326, 552, 0.78);
+  stesha = actor('a-stesha', 'ch-stesha', 58, 562);
+  bonya = actor('a-bonya', 'ch-bonya', 116, 568, 0.95);
+  face(dad, -1); face(mom, -1);
+}
+
+function makeLogs() {
+  const svg = $('#scene');
+  const toSvg = (e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
+  LOGS0.forEach(([x, y, r], i) => {
+    const g = document.createElementNS(NS, 'g');
+    g.classList.add('log', 'pop');
+    g.innerHTML = `<g>${logArt()}</g><rect x="-44" y="-22" width="88" height="44" fill="transparent"/>`;
+    const L = { el: g, x, y, r, home: [x, y, r], done: false };
+    const set = (px, py, rot, sc = 1, sy = sc) => { L.x = px; L.y = py; g.style.transform = `translate(${px}px,${py}px) rotate(${rot}deg) scale(${sc},${sy})`; };
+    L.set = set; set(x, y, r);
+    let drag = null;
+    g.addEventListener('pointerdown', (e) => {
+      if (!playing || L.done) return;
+      e.stopPropagation(); e.preventDefault();
+      g.setPointerCapture(e.pointerId);
+      const p = toSvg(e);
+      drag = { dx: p.x - L.x, dy: p.y - L.y, sx: p.x, sy: p.y, moved: false };
+      g.style.transition = 'none'; g.classList.add('lift');
+      sfx.tap();
+    });
+    g.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const p = toSvg(e);
+      if (Math.hypot(p.x - drag.sx, p.y - drag.sy) > 6) drag.moved = true;
+      set(p.x - drag.dx, p.y - drag.dy, 0, 1.08);
+    });
+    const up = () => {
+      if (!drag) return;
+      const moved = drag.moved; drag = null;
+      g.classList.remove('lift');
+      g.style.transition = 'transform .45s cubic-bezier(.3,1.3,.5,1)';
+      const free = SLOTS.map((s, i) => i).filter((i) => !$('#slot-' + i).classList.contains('full'));
+      let best = free[0];
+      if (moved) {
+        best = free.sort((a, b) => Math.hypot(SLOTS[a][0] - L.x, SLOTS[a][1] - L.y) - Math.hypot(SLOTS[b][0] - L.x, SLOTS[b][1] - L.y))[0];
+        if (Math.hypot(SLOTS[best][0] - L.x, SLOTS[best][1] - L.y) > 70) { sfx.miss(); return set(...L.home); }
+      }
+      placeLog(L, best);
+    };
+    g.addEventListener('pointerup', up); g.addEventListener('pointercancel', up);
+    g.addEventListener('click', (e) => e.stopPropagation());
+    $('#logs').appendChild(g);
+    logs.push(L);
+  });
+}
+
+async function placeLog(L, i) {
+  L.done = true;
+  const [x, y, w] = SLOTS[i];
+  $('#slot-' + i).classList.add('full');
+  L.el.style.transition = 'transform .6s cubic-bezier(.4,1.4,.5,1)';
+  L.set(x, y, 0, w / 70, 0.85 - i * 0.08);
+  L.el.classList.add('placed');
+  setTimeout(() => $('#bridge').appendChild(L.el), 650); // доски — под героями
+  tone(392 + placed * 98, 0.12, 'square', 0.05); tone(196, 0.1, 'triangle', 0.08, 0.05);
+  placed++;
+  hint(`Брёвна на мосту: ${placed} из ${SLOTS.length}`);
+  if (placed === 2 && !splashed) return bonyaSplash();
+  if (placed === SLOTS.length) return bridgeDone();
+}
+
+// Боня не дождалась и прыгнула на недостроенный мост
+async function bonyaSplash() {
+  splashed = true; playing = false;
+  await wait(700);
+  await say('bonya', 'Я первая! Я самая смелая!');
+  hideDialog();
+  await walk(bonya, 180, 520, 600);
+  await walk(bonya, 180, 474, 500);
+  bonya.el.style.transition = 'transform .35s ease-in, opacity .2s .25s';
+  place(bonya, 196, 488); bonya.el.style.opacity = 0;
+  await wait(300);
+  splash(192, 482);
+  await wait(900);
+  bonya.el.style.transition = 'none'; place(bonya, 150, 532, true);
+  bonya.el.style.opacity = 1;
+  await wait(50);
+  await walk(bonya, 214, 566, 700);
+  face(bonya, 1);
+  await wait(200);
+  drops(bonya.x + 10, bonya.y - 30, dad.x, dad.y - 90);
+  bubble(bonya.x, bonya.y - 66, 'Брр-р-р!');
+  await wait(900);
+  await say('dad', 'Боня! Теперь и я мокрый!');
+  await say('mom', 'Ха-ха! Зато у папы теперь есть свой душ');
+  await say('bonya', 'Я проверяла, тёплая ли вода. Не тёплая');
+  await say('story', 'Давай достроим мост, пока Боня сохнет');
+  hideDialog();
+  hint(`Брёвна на мосту: ${placed} из ${SLOTS.length}`);
+  playing = true;
+}
+
+function splash(x, y) {
+  tone(180, 0.35, 'sine', 0.12, 0, 60); tone(900, 0.15, 'triangle', 0.04, 0.05, 300);
+  const g = document.createElementNS(NS, 'g');
+  g.innerHTML = [...Array(9)].map((_, i) => { const a = Math.PI * (0.15 + i * 0.087), r = 26 + (i % 3) * 8;
+    return `<circle class="drop" cx="${x}" cy="${y}" r="${2 + (i % 3)}" fill="#dff4ff" style="--dx:${Math.cos(a) * r}px;--dy:${-Math.sin(a) * r}px"/>`; }).join('') +
+    `<ellipse class="ring" cx="${x}" cy="${y + 4}" rx="14" ry="4" fill="none" stroke="#fff" stroke-width="2"/>`;
+  $('#fx').appendChild(g);
+  setTimeout(() => g.remove(), 1400);
+}
+function drops(x1, y1, x2, y2) {
+  const g = document.createElementNS(NS, 'g');
+  g.innerHTML = [...Array(8)].map((_, i) =>
+    `<circle class="fling" cx="${x1}" cy="${y1}" r="${1.6 + (i % 3)}" fill="#bfe8ff" style="--dx:${x2 - x1 + (i - 4) * 5}px;--dy:${y2 - y1 + (i % 4) * 7}px;animation-delay:${i * 40}ms"/>`).join('');
+  $('#fx').appendChild(g);
+  setTimeout(() => g.remove(), 1600);
+}
+
+async function runCh3() {
+  await say('story', 'Светлая тропинка привела семью к быстрой реке. А старый мостик унесло водой');
+  await say('dad', 'Так, команда! Мосты строить я умею. Нужны брёвна');
+  await say('mom', 'Только осторожно: вода холодная');
+  await say('stesha', 'Пап, я помогу! Вон сколько брёвен на берегу');
+  await say('story', 'Перетащи брёвна на мост. Или просто нажми на бревно — папа положит его сам');
+  hideDialog();
+  makeLogs();
+  hint(`Брёвна на мосту: 0 из ${SLOTS.length}`);
+  playing = true;
+}
+
+async function bridgeDone() {
+  playing = false; hint('');
+  sfx.find();
+  await wait(700);
+  await say('dad', 'Готово! Самый крепкий мост в волшебном лесу');
+  await say('stesha', 'Папа, ты лучший строитель!');
+  hideDialog();
+  // семья переходит на тот берег: чем дальше, тем меньше
+  const cross = (a, x, ms) => walk(a, x, 396, ms, 0.55);
+  walk(stesha, 180, 530, 600); await wait(200); walk(bonya, 190, 534, 600);
+  await wait(500);
+  cross(stesha, 168, 1700); await wait(250); cross(bonya, 194, 1600);
+  await wait(300); walk(dad, 180, 530, 700); walk(mom, 200, 532, 900);
+  await wait(900);
+  cross(dad, 140, 1800); await wait(200); cross(mom, 222, 1800);
+  await wait(2000);
+  // золотая чешуйка на том берегу
+  const it = document.createElementNS(NS, 'g');
+  it.setAttribute('transform', 'translate(258,398) scale(.8)');
+  it.innerHTML = `<g class="pop"><use href="#it-scale"/></g>`;
+  $('#fx').appendChild(it);
+  sfx.find();
+  await wait(700);
+  await say('mom', 'Смотрите, золотая чешуйка! Кто же её обронил?');
+  await say('bonya', 'Пахнет дымом… и немножко печеньем');
+  await say('stesha', 'Может, это тот, кто забрал звезду?');
+  await say('story', 'Дорога к Туманной горе вела дальше. А у мамы Вики уже был план…');
+  hideDialog();
+  finish(3);
+}
+
 // ═══════════ главы, меню и награды
 const CHAPTERS = [
   { title: 'Светящийся камень', setup: setupCh1, run: runCh1, card: ['assets/cards/bonya-2.jpg', 'Настоящая Боня', 'Боня в траве'], head: 'Ты нашла карточку!' },
   { title: 'Волшебный лес', setup: setupCh2, run: runCh2, card: ['assets/cards/bonya-1.jpg', 'Боня гуляет по снегу', 'Боня в зимнем комбинезоне'], head: 'Новая карточка!' },
+  { title: 'Папин мост', setup: setupCh3, run: runCh3, card: ['assets/cards/bonya-3.jpg', 'Боня на пикнике', 'Боня на белом пледе'], head: 'Ещё одна карточка!' },
 ];
-const SOON = 'Глава 3 «Папин мост» — скоро';
+const SOON = 'Глава 4 «Мамины загадки» — скоро';
 const done = (n) => localStorage.getItem('stesha.ch' + n) === '1';
 let current = 0;
 

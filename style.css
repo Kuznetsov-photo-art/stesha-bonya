@@ -119,3 +119,21 @@ body.playing .mute{display:block}
 .lamp.lit .halo{opacity:1}
 .fly{cursor:pointer}
 #a-stesha,#a-bonya,#a-dad,#a-mom{transition-property:transform,opacity}
+
+/* ——— глава 3: река и мост */
+.wave{animation:flow 3s linear infinite}
+.wave.w1{animation-duration:4s}.wave.w2{animation-duration:5s}
+@keyframes flow{to{transform:translateX(40px)}}
+.mist{animation:mist 9s ease-in-out infinite alternate}
+@keyframes mist{to{transform:translateX(18px)}}
+.slot{fill:none;stroke:#fff;stroke-width:1.6;stroke-dasharray:5 4;opacity:.85;animation:blink 1.2s infinite}
+.slot.full{display:none}
+.log{cursor:grab;touch-action:none}
+.log.lift{filter:drop-shadow(0 6px 4px #0005)}
+.log.placed{pointer-events:none}
+.drop{animation:drop .9s ease-out forwards}
+@keyframes drop{to{transform:translate(var(--dx),var(--dy));opacity:0}}
+.ring{transform-box:fill-box;transform-origin:50% 50%;animation:ring .9s ease-out forwards}
+@keyframes ring{to{transform:scale(3);opacity:0}}
+.fling{animation:fling .7s ease-in forwards}
+@keyframes fling{to{transform:translate(var(--dx),var(--dy));opacity:.2}}
