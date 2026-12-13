@@ -43,7 +43,7 @@ const DEFS = `
   <path d="M95,182 V412" stroke="#d9668a" stroke-width="3"/>
   <circle cx="84" cy="230" r="5" fill="#fff"/><circle cx="84" cy="280" r="5" fill="#fff"/><circle cx="84" cy="330" r="5" fill="#fff"/>
   <path d="M42,192 Q22,270 26,336" stroke="#3b2a22" stroke-width="36" stroke-linecap="round" fill="none"/><path d="M42,192 Q22,270 26,336" stroke="#ef7f9f" stroke-width="30" stroke-linecap="round" fill="none"/><path d="M150,192 Q172,270 168,336" stroke="#3b2a22" stroke-width="36" stroke-linecap="round" fill="none"/><path d="M150,192 Q172,270 168,336" stroke="#ef7f9f" stroke-width="30" stroke-linecap="round" fill="none"/>
-  <path d="M14,330 h26 M156,330 h26" stroke="#fff" stroke-width="10" stroke-linecap="round"/><circle cx="26" cy="352" r="17" fill="#ffd34d" stroke="#3b2a22" stroke-width="3"/><circle cx="168" cy="352" r="17" fill="#ffd34d" stroke="#3b2a22" stroke-width="3"/>
+  <path d="M14,330 h26 M156,330 h26" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
   <path d="M62,158 Q95,174 130,158 L134,186 Q95,200 58,186 Z" fill="#ffd34d" stroke="#3b2a22" stroke-width="3" stroke-linejoin="round" /><path d="M108,184 L126,184 L130,250 L110,250 Z" fill="#f5c331" stroke="#3b2a22" stroke-width="3" stroke-linejoin="round" />
   <path d="M110,236 h20 M110,244 h20" stroke="#e9a91f" stroke-width="3"/>
   <path d="M44,86 Q38,18 95,14 Q152,18 148,86 Z" fill="#e94f6f" stroke="#3b2a22" stroke-width="3" stroke-linejoin="round" />
@@ -68,7 +68,7 @@ const DEFS = `
   <path d="M36,170 Q109,148 184,170 L204,404 Q109,420 16,404 Z" fill="#3f6fb0" stroke="#3b2a22" stroke-width="3" stroke-linejoin="round" />
   <path d="M24,240 Q109,252 196,240 M20,310 Q109,322 200,310 M18,370 Q109,382 202,370" stroke="#2c4f82" stroke-width="3" fill="none"/>
   <path d="M109,160 V412" stroke="#2c4f82" stroke-width="4"/>
-  <circle cx="36" cy="418" r="24" fill="#2b2b30" stroke="#3b2a22" stroke-width="3"/><circle cx="194" cy="418" r="24" fill="#2b2b30" stroke="#3b2a22" stroke-width="3"/>
+  
   <path d="M70,132 Q109,150 152,132 L156,170 Q109,186 66,170 Z" fill="#c8423a" stroke="#3b2a22" stroke-width="3" stroke-linejoin="round" /><path d="M120,170 L144,170 L150,262 L124,262 Z" fill="#b3362f" stroke="#3b2a22" stroke-width="3" stroke-linejoin="round" />
   <path d="M124,248 h26 M124,256 h26" stroke="#8a2620" stroke-width="3"/>
   <path d="M58,58 Q54,-10 109,-12 Q164,-10 160,58 Z" fill="#c8423a" stroke="#3b2a22" stroke-width="3" stroke-linejoin="round" />
@@ -80,7 +80,7 @@ const DEFS = `
   <path d="M50,524 h48 l-2,140 q-6,14 -30,14 q-18,0 -16,-14 Z" fill="#d9c3a5" stroke="#3b2a22" stroke-width="3" stroke-linejoin="round" /><path d="M102,524 h48 l-6,140 q2,14 -16,14 q-24,0 -28,-14 Z" fill="#d9c3a5" stroke="#3b2a22" stroke-width="3" stroke-linejoin="round" />
   <path d="M50,532 Q74,540 98,532 M102,532 Q126,540 150,532" stroke="#fff" stroke-width="12" stroke-linecap="round" fill="none"/>
   <path d="M68,268 Q60,286 72,300 L88,288 L104,300 Q116,286 108,268 L88,280 Z" fill="#d63c4f" stroke="#3b2a22" stroke-width="3" stroke-linejoin="round" /><circle cx="88" cy="284" r="8" fill="#ffd34d" stroke="#3b2a22" stroke-width="3"/>
-  <circle cx="26" cy="402" r="21" fill="#f4efe8" stroke="#3b2a22" stroke-width="3"/><circle cx="184" cy="398" r="21" fill="#f4efe8" stroke="#3b2a22" stroke-width="3"/>
+  
   <path d="M48,56 Q44,-14 105,-16 Q166,-14 162,56 Z" fill="#f4efe8" stroke="#3b2a22" stroke-width="3" stroke-linejoin="round" />
   <path d="M60,30 q10,-8 20,0 q10,-8 20,0 q10,-8 20,0 q10,-8 20,0 q10,-8 20,0" stroke="#ddd5ca" stroke-width="3" fill="none"/>
   <g><circle class="bulb b0" cx="40" cy="214" r="6" fill="#ff5a5a"/><circle class="bulb b1" cx="70" cy="226" r="6" fill="#ffd34d"/><circle class="bulb b2" cx="105" cy="230" r="6" fill="#5ab4ff"/><circle class="bulb b0" cx="140" cy="226" r="6" fill="#7de07a"/><circle class="bulb b1" cx="170" cy="214" r="6" fill="#ff8ad0"/></g>
