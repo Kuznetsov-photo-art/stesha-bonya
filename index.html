@@ -20,7 +20,7 @@
 <meta name="twitter:image" content="https://kuznetsov-photo-art.github.io/stesha-bonya/assets/og.jpg?v=5">
 <link rel="canonical" href="https://kuznetsov-photo-art.github.io/stesha-bonya/">
 <title>Стеша и Боня: тайна волшебного леса</title>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <div id="stage">
@@ -51,6 +51,7 @@
       <button id="start" class="btn" data-ch="1">Начать сказку</button>
       <div id="chapters" class="path"></div>
       <div id="path-note" class="path-note"></div>
+      <button id="gift2" class="btn ghost gift2 hidden">🎁 Мой подарок</button>
     </div>
   </div>
 
@@ -63,13 +64,34 @@
         <div class="face front"><img id="card-img" src="assets/cards/bonya-2.jpg" alt="Боня в траве"><div class="cap" id="card-cap">Настоящая Боня</div></div>
       </div>
       <button id="next" class="btn">Дальше: глава 2</button>
+      <button id="gift" class="btn hidden">🎁 Забрать подарок</button>
       <div class="soon hidden" id="soon"></div>
       <div class="row"><button id="again" class="btn ghost">Ещё раз</button><button id="menu" class="btn ghost">Меню</button></div>
     </div>
   </div>
 
+  <div id="win" class="screen hidden">
+    <div class="garland"></div>
+    <div class="tbox">
+      <div class="kicker">Сказка пройдена</div>
+      <h2>Ура! Ты прошла всю сказку!</h2>
+      <div id="box" class="box" role="button" aria-label="Открыть подарок">
+        <svg viewBox="-60 -70 120 120"><g id="box-star"><circle cy="-30" r="26" fill="url(#g-halo)"/><path d="M0,-52 l6,13 h14 l-11,9 l4,14 l-13,-8 l-13,8 l4,-14 l-11,-9 h14Z" fill="#ffd34d" stroke="#e9a23a" stroke-width="2"/></g><g id="box-body"><rect x="-44" y="-10" width="88" height="56" rx="6" fill="#e94f6f"/><rect x="-8" y="-10" width="16" height="56" fill="#ffd34d"/><rect x="-44" y="-10" width="88" height="56" rx="6" fill="none" stroke="#b8344f" stroke-width="2"/></g>
+        <g id="box-lid"><rect x="-50" y="-26" width="100" height="18" rx="5" fill="#ff6f8a" stroke="#b8344f" stroke-width="2"/><rect x="-8" y="-26" width="16" height="18" fill="#ffd34d"/>
+        <path d="M0,-26 C-10,-52 -36,-46 -24,-30 Q-14,-24 0,-26 C10,-52 36,-46 24,-30 Q14,-24 0,-26Z" fill="#ffd34d" stroke="#e9a23a" stroke-width="2"/></g></svg>
+        <div id="box-tip" class="box-tip">Нажми на подарок</div>
+      </div>
+      <div id="win-open" class="win-open hidden">
+        <div class="win-msg">Покажи этот экран маме и папе — у них есть для тебя новогодний сюрприз!</div>
+        <div id="win-cards" class="win-cards"></div>
+      </div>
+      <div class="row"><button id="win-menu" class="btn ghost">В меню</button></div>
+    </div>
+    <div id="confetti" class="confetti"></div>
+  </div>
+
   <button id="mute" class="mute" aria-label="Звук">♪</button>
 </div>
-<script src="game.js?v=11"></script>
+<script src="game.js?v=13"></script>
 </body>
 </html>

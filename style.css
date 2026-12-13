@@ -189,3 +189,25 @@ h1,h2{color:#fff;text-shadow:0 .6cqw 2cqw #0006}
 .path-note{margin-top:2.4cqw;font-weight:700;font-size:3.4cqw;color:#cfe0ff;min-height:4cqw}
 #start small{display:block;font-size:3.6cqw;font-weight:700;opacity:.9;margin-top:.6cqw}
 #start{padding-left:9cqw;padding-right:9cqw}
+
+/* ——— финал с подарком */
+#win{background:radial-gradient(circle at 50% 35%,#6a86d8 0,#2d3b86 50%,#151c48 100%);overflow:hidden}
+#win h2{margin-bottom:2cqw}
+.box{width:56cqw;margin:2cqw auto 0;cursor:pointer;position:relative}
+.box svg{width:100%;display:block;overflow:visible}
+.box:not(.open) svg{animation:wiggle 1.6s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes wiggle{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-6deg)}80%{transform:rotate(6deg)}90%{transform:rotate(-3deg)}}
+#box-lid{transition:transform .9s cubic-bezier(.3,1.4,.5,1),opacity .9s .4s;transform-box:fill-box;transform-origin:50% 100%}
+.box.open #box-lid{transform:translate(30px,-90px) rotate(35deg);opacity:0}
+.box-tip{font-weight:800;font-size:4cqw;color:#ffe7a8;margin-top:1cqw;animation:blink 1.2s infinite}
+.box.open .box-tip{display:none}
+.win-open{animation:fade .6s both}
+.win-msg{font-family:Shantell,Nunito,sans-serif;font-weight:700;font-size:5.4cqw;line-height:1.25;color:#fff;margin:2cqw 4cqw 4cqw;text-shadow:0 .4cqw 1cqw #0005}
+.win-cards{display:flex;gap:2.4cqw;justify-content:center}
+.win-cards img{width:18cqw;height:24cqw;object-fit:cover;border-radius:2.4cqw;border:1cqw solid #fff;box-shadow:0 1.4cqw 3cqw #0005;transform:rotate(var(--r));animation:pop .5s both}
+.gift2{margin-top:4cqw}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-4%;width:2.2cqw;height:3.4cqw;border-radius:.4cqw;animation:conf linear forwards}
+@keyframes conf{to{transform:translate(var(--dx),110vh) rotate(var(--rot))}}
+#box-star{opacity:0;transform:translateY(30px);transition:transform 1s .5s cubic-bezier(.3,1.5,.5,1),opacity .4s .5s}
+.box.open #box-star{opacity:1;transform:translateY(0)}
