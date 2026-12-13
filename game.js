@@ -586,6 +586,7 @@ function buildForest() {
   <circle cx="78" cy="146" r="3" fill="#efe0b4"/><circle cx="91" cy="156" r="4" fill="#efe0b4"/>
   ${far}${mid}
   <rect y="356" width="360" height="284" fill="url(#g-floor)"/>
+  <path d="M0,362 Q60,350 120,360 Q190,370 250,356 Q310,346 360,360 V372 H0Z" fill="#a9b8de"/>
   <path id="trail" d="M120,640 C168,566 100,486 168,410 L184,352 L194,352 C206,420 262,490 214,566 C200,600 246,640 252,640Z" fill="#e8d6a0" opacity=".22"/>
   ${mush}
   <g id="portal2" class="portal" style="opacity:1;transform:scale(1)">
@@ -606,7 +607,6 @@ function buildForest() {
     <path d="M0,-170 L-37,-105 L-20,-105 L-54,-51 L-31,-51 L-71,-12 L71,-12 L31,-51 L54,-51 L20,-105 L37,-105Z" fill="#1d3a3a"/>
     <path d="M-37,-105 Q0,-99 37,-105 M-54,-51 Q0,-42 54,-51 M-71,-12 Q0,-6 71,-12" stroke="#eef3fd" stroke-width="5" fill="none" stroke-linecap="round"/>
     <path d="M0,-170 L-14,-139 L14,-139Z" fill="#eef3fd"/></g>
-  <path d="M0,362 Q60,350 120,360 Q190,370 250,356 Q310,346 360,360 V372 H0Z" fill="#a9b8de"/>
   <g id="items"></g><g id="actors"></g><g id="flies"></g><g id="fx"></g>`;
 }
 
