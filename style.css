@@ -131,9 +131,61 @@ body.playing .mute{display:block}
 .log{cursor:grab;touch-action:none}
 .log.lift{filter:drop-shadow(0 6px 4px #0005)}
 .log.placed{pointer-events:none}
-.drop{animation:drop .9s ease-out forwards}
-@keyframes drop{to{transform:translate(var(--dx),var(--dy));opacity:0}}
+.drop{animation:splashdrop .9s ease-out forwards}
+@keyframes splashdrop{to{transform:translate(var(--dx),var(--dy));opacity:0}}
 .ring{transform-box:fill-box;transform-origin:50% 50%;animation:ring .9s ease-out forwards}
 @keyframes ring{to{transform:scale(3);opacity:0}}
 .fling{animation:fling .7s ease-in forwards}
 @keyframes fling{to{transform:translate(var(--dx),var(--dy));opacity:.2}}
+
+/* ——— зима: снегопад и гирлянды */
+.flake{animation:fall linear infinite;pointer-events:none}
+@keyframes fall{from{transform:translate(0,-760px)}to{transform:translate(var(--sx),680px)}}
+.bulb{animation:bulb 1.4s ease-in-out infinite}
+.bulb.b1{animation-delay:.45s}.bulb.b2{animation-delay:.9s}
+@keyframes bulb{50%{opacity:.35}}
+.floes{animation:flow 7s linear infinite alternate}
+
+/* ——— глава 4: загадки */
+.opt{cursor:pointer}
+.opt-in.shake{animation:nope .45s ease}
+@keyframes nope{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.opt.right circle{fill:#fff3c4;stroke:#f0b93a}
+.lamp4{transition:fill .5s}.lamp4.on{fill:#ffd34d}
+.halo4{transition:opacity .6s}
+.door{transition:transform 1.3s cubic-bezier(.5,0,.3,1);transform-box:fill-box}
+#door-l{transform-origin:0 50%}#door-r{transform-origin:100% 50%}
+.door.open{transform:scaleX(.06)}
+#gate-glow{transition:opacity 1.2s}
+
+/* ——— новогоднее меню */
+.screen{background:radial-gradient(circle at 50% 28%,#4a6cc4 0,#27347a 45%,#131a42 100%)}
+#end{background:radial-gradient(circle at 50% 30%,#5876c9 0,#2a3780 50%,#151c48 100%)}
+.screen::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.8;
+  background-image:radial-gradient(1.2px 1.2px at 20% 30%,#fff,transparent),radial-gradient(1.6px 1.6px at 70% 20%,#fff,transparent),radial-gradient(1px 1px at 40% 70%,#fff,transparent),radial-gradient(1.8px 1.8px at 85% 60%,#fff,transparent),radial-gradient(1.3px 1.3px at 10% 85%,#fff,transparent),radial-gradient(1.5px 1.5px at 55% 45%,#fff,transparent);
+  background-size:180px 220px;animation:menuSnow 9s linear infinite}
+@keyframes menuSnow{to{background-position:30px 220px}}
+.screen .tbox{position:relative;z-index:1}
+.kicker{color:#ffd76a}
+h1,h2{color:#fff;text-shadow:0 .6cqw 2cqw #0006}
+.sub{color:#cfe0ff}
+.soon{color:#ffe7a8}
+.garland{position:absolute;left:0;right:0;top:env(safe-area-inset-top);height:12cqw;pointer-events:none;
+  background:radial-gradient(circle at 50% 70%,#ff5a5a 0 1.4cqw,transparent 1.6cqw) 0 0/12cqw 12cqw repeat-x,
+             radial-gradient(circle at 50% 70%,#ffd34d 0 1.4cqw,transparent 1.6cqw) 4cqw .8cqw/12cqw 12cqw repeat-x,
+             radial-gradient(circle at 50% 70%,#5ab4ff 0 1.4cqw,transparent 1.6cqw) 8cqw 0/12cqw 12cqw repeat-x;
+  animation:twinkle 1.6s ease-in-out infinite alternate;filter:drop-shadow(0 0 1.5cqw #ffd76a)}
+.garland::before{content:"";position:absolute;left:0;right:0;top:0;height:6cqw;border-bottom:.5cqw solid #2f5d36;border-radius:0 0 50% 50%/0 0 100% 100%;opacity:.7}
+@keyframes twinkle{to{filter:drop-shadow(0 0 .3cqw #ffd76a);opacity:.75}}
+.btn{background:linear-gradient(#ff6f6f,#d93a4a);box-shadow:0 1.6cqw 0 #9e2433,0 3cqw 6cqw #0005}
+.btn:active{box-shadow:0 .6cqw 0 #9e2433}
+/* путь по главам: пройденные — звёзды, следующая — номер, остальные закрыты */
+.path{display:flex;gap:3cqw;justify-content:center;margin-top:6cqw}
+.dot{width:11cqw;height:11cqw;border-radius:50%;border:.6cqw solid #ffffff55;background:#ffffff1a;color:#fff;font:900 4.6cqw Nunito,sans-serif;display:flex;align-items:center;justify-content:center;padding:0}
+.dot.done{background:#ffd76a;border-color:#fff3c4;color:#9a5a10;cursor:pointer}
+.dot.now{background:#fff;color:#d93a4a;border-color:#ffd76a;animation:pulse 1.4s ease-in-out infinite}
+.dot.lock{opacity:.55;font-size:3.6cqw}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.path-note{margin-top:2.4cqw;font-weight:700;font-size:3.4cqw;color:#cfe0ff;min-height:4cqw}
+#start small{display:block;font-size:3.6cqw;font-weight:700;opacity:.9;margin-top:.6cqw}
+#start{padding-left:9cqw;padding-right:9cqw}

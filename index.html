@@ -6,21 +6,21 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#2b2140">
-<meta name="description" content="Сказка-игра для телефона: Стеша и собачка Боня ищут волшебную звезду. С озвучкой">
+<meta name="description" content="Новогодняя сказка-игра для телефона: Стеша и собачка Боня ищут звезду с волшебной ёлки. С озвучкой">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="Стеша и Боня: тайна волшебного леса">
-<meta property="og:description" content="Сказка-игра для телефона: Стеша и собачка Боня ищут волшебную звезду. С озвучкой">
+<meta property="og:description" content="Новогодняя сказка-игра для телефона: Стеша и собачка Боня ищут звезду с волшебной ёлки. С озвучкой">
 <meta property="og:url" content="https://kuznetsov-photo-art.github.io/stesha-bonya/">
-<meta property="og:image" content="https://kuznetsov-photo-art.github.io/stesha-bonya/assets/og.jpg?v=2">
+<meta property="og:image" content="https://kuznetsov-photo-art.github.io/stesha-bonya/assets/og.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Стеша, собачка Боня и Тётушка Сова у волшебной двери">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://kuznetsov-photo-art.github.io/stesha-bonya/assets/og.jpg?v=2">
+<meta name="twitter:image" content="https://kuznetsov-photo-art.github.io/stesha-bonya/assets/og.jpg?v=3">
 <link rel="canonical" href="https://kuznetsov-photo-art.github.io/stesha-bonya/">
 <title>Стеша и Боня: тайна волшебного леса</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <div id="stage">
@@ -42,13 +42,15 @@
   </div>
 
   <div id="title" class="screen">
+    <div class="garland"></div>
     <div class="tbox">
-      <div class="kicker">Сказка-игра</div>
+      <div class="kicker">Новогодняя сказка-игра</div>
       <h1>Стеша и Боня</h1>
       <div class="sub">Тайна волшебного леса</div>
-      <svg class="hero" viewBox="-110 -170 220 180"><use href="#ch-stesha" transform="translate(-35,0)"/><use href="#ch-bonya" transform="translate(55,0) scale(1.25)"/></svg>
+      <svg class="hero" viewBox="-120 -182 240 190"><use href="#ch-dad" transform="translate(-62,0) scale(.92)"/><use href="#ch-mom" transform="translate(62,0) scale(.9)"/><use href="#ch-stesha" transform="translate(-22,6)"/><use href="#ch-bonya" transform="translate(40,8) scale(1.2)"/></svg>
       <button id="start" class="btn" data-ch="1">Начать сказку</button>
-      <div id="chapters" class="chapters"></div>
+      <div id="chapters" class="path"></div>
+      <div id="path-note" class="path-note"></div>
     </div>
   </div>
 
@@ -68,6 +70,6 @@
 
   <button id="mute" class="mute" aria-label="Звук">♪</button>
 </div>
-<script src="game.js?v=3"></script>
+<script src="game.js?v=4"></script>
 </body>
 </html>
