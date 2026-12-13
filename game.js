@@ -264,10 +264,10 @@ const sfx = {
 // ——— озвучка: файлы из assets/voice (делает tools/voice.py), играем через WebAudio — так работает и на iPhone
 let VOICE = {}, vtoken = 0, vsrc = null;
 const vbuf = new Map();
-fetch('assets/voice/index.json?v=4').then((r) => r.json()).then((j) => (VOICE = j)).catch(() => {});
+fetch('assets/voice/index.json?v=5').then((r) => r.json()).then((j) => (VOICE = j)).catch(() => {});
 function loadVoice(f) {
   if (!vbuf.has(f)) {
-    const p = fetch('assets/voice/' + f + '?v=4').then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+    const p = fetch('assets/voice/' + f + '?v=5').then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
       .then((b) => new Promise((ok, no) => audio().decodeAudioData(b, ok, no)));
     p.catch(() => vbuf.delete(f)); // сбой сети не запоминаем: при показе реплики файл запросится снова
     vbuf.set(f, p);
