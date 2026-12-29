@@ -264,10 +264,10 @@ const sfx = {
 // ——— озвучка: файлы из assets/voice (делает tools/voice.py), играем через WebAudio — так работает и на iPhone
 let VOICE = {}, vtoken = 0, vsrc = null;
 const vbuf = new Map();
-fetch('assets/voice/index.json?v=7').then((r) => r.json()).then((j) => (VOICE = j)).catch(() => {});
+fetch('assets/voice/index.json?v=8').then((r) => r.json()).then((j) => (VOICE = j)).catch(() => {});
 function loadVoice(f) {
   if (!vbuf.has(f)) {
-    const p = fetch('assets/voice/' + f + '?v=7').then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+    const p = fetch('assets/voice/' + f + '?v=8').then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
       .then((b) => new Promise((ok, no) => audio().decodeAudioData(b, ok, no)));
     p.catch(() => vbuf.delete(f)); // сбой сети не запоминаем: при показе реплики файл запросится снова
     vbuf.set(f, p);
@@ -629,7 +629,7 @@ async function runCh2() {
   face(stesha, 1); face(bonya, 1);
   await say('story', 'Стеша и Боня шагнули в дверь между деревьями… и оказались в зимнем волшебном лесу');
   await say('bonya', 'Ого! Пахнет приключениями. И немножко мандаринами');
-  await say('owl', 'Ух-ху! Гости из большого мира! Я — Тётушка Сова');
+  await say('owl', 'Уху! Гости из большого мира! Я — Тётушка Сова');
   await say('owl', 'У нас беда: кто-то унёс волшебную звезду с главной ёлки леса. Она исполняет добрые желания');
   await say('owl', 'Без неё гаснут фонари, а Новый год может не наступить!');
   await say('stesha', 'Мы поможем! Правда, Боня?');
@@ -1177,7 +1177,7 @@ function fit() {
 addEventListener('resize', fit);
 
 // ═══════════ финал: подарок
-const WIN_LINE = V('bonya', 'Ура! Ты прошла всю сказку! А теперь беги к маме и папе — у них для тебя сюрприз!');
+const WIN_LINE = V('bonya', 'Ура! Ты прошла всю сказку! Ты большая молодец! Счастливого Нового года!');
 // первые мгновения экран не слушает нажатия: кто быстро жал на реплики, не проскочит его
 function calm(el, ms = 900) { el.classList.add('calm'); setTimeout(() => el.classList.remove('calm'), ms); }
 let winT = 0;
