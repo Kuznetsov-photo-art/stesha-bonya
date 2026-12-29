@@ -264,10 +264,10 @@ const sfx = {
 // ——— озвучка: файлы из assets/voice (делает tools/voice.py), играем через WebAudio — так работает и на iPhone
 let VOICE = {}, vtoken = 0, vsrc = null;
 const vbuf = new Map();
-fetch('assets/voice/index.json?v=6').then((r) => r.json()).then((j) => (VOICE = j)).catch(() => {});
+fetch('assets/voice/index.json?v=7').then((r) => r.json()).then((j) => (VOICE = j)).catch(() => {});
 function loadVoice(f) {
   if (!vbuf.has(f)) {
-    const p = fetch('assets/voice/' + f + '?v=6').then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+    const p = fetch('assets/voice/' + f + '?v=7').then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
       .then((b) => new Promise((ok, no) => audio().decodeAudioData(b, ok, no)));
     p.catch(() => vbuf.delete(f)); // сбой сети не запоминаем: при показе реплики файл запросится снова
     vbuf.set(f, p);
@@ -1093,7 +1093,22 @@ async function gateOpen() {
   walk(stesha, 170, 500, 1300, 0.8); await wait(200); walk(bonya, 196, 504, 1200, 0.78);
   await wait(300); walk(mom, 214, 498, 1300, 0.68); walk(dad, 150, 498, 1400, 0.7);
   await wait(1700);
-  await say('story', 'За воротами начиналась тропинка на самую вершину. А там, в облаках, кто-то громко и грустно вздохнул…');
+  // развязка: звезда нашлась и вернулась на ёлку
+  const star = document.createElementNS(NS, 'g');
+  star.setAttribute('transform', 'translate(180,190)');
+  star.innerHTML = '<g class="star-rise"><circle r="70" fill="url(#g-halo)"/><path d="M0,-34 L9,-11 L33,-10 L14,5 L21,28 L0,15 L-21,28 L-14,5 L-33,-10 L-9,-11Z" fill="#ffd34d" stroke="#e9a23a" stroke-width="2.5" stroke-linejoin="round"/></g>';
+  $('#fx').appendChild(star); sfx.find();
+  await wait(1500);
+  await say('story', 'За воротами сияла волшебная звезда. Она нашлась!');
+  await say('stesha', 'Ура! Мы нашли звезду!');
+  hideDialog();
+  const tree = document.createElementNS(NS, 'g');
+  tree.setAttribute('transform', 'translate(180,500)');
+  tree.innerHTML = `<g class="pop"><use href="#it-tree" transform="scale(8)"/>${[[-22, -160, "#ff5a5a"], [20, -150, "#5ab4ff"], [-48, -92, "#ffd34d"], [50, -96, "#ff8ad0"], [-78, -34, "#ff8ad0"], [80, -36, "#ff5a5a"], [0, -118, "#ffd34d"]].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="7" fill="${c}"/>`).join('')}</g>`;
+  $('#items').appendChild(tree); // за героями
+  star.firstChild.classList.add('on-tree'); sfx.card();
+  await wait(1400);
+  await say('story', 'Семья вернула звезду на главную ёлку, и в волшебном лесу наступил Новый год!');
   hideDialog();
   finish(4);
 }
@@ -1105,7 +1120,6 @@ const CHAPTERS = [
   { title: 'Папин мост', setup: setupCh3, run: runCh3, card: ['assets/cards/bonya-3.jpg', 'Боня на пикнике', 'Боня на белом пледе'], head: 'Ещё одна карточка!' },
   { title: 'Мамины загадки', setup: setupCh4, run: runCh4, card: ['assets/cards/bonya-4.jpg', 'Боня-капитан', 'Боня в голубой кофточке на катере'], head: 'Карточка капитана!' },
 ];
-const SOON = 'Глава 5 «Смелость Бони» — скоро';
 const done = (n) => localStorage.getItem('stesha.ch' + n) === '1';
 let current = 0;
 
@@ -1123,19 +1137,15 @@ async function playChapter(n) {
 function finish(n) {
   document.body.classList.remove('playing');
   localStorage.setItem('stesha.ch' + n, '1');
+  if (!CHAPTERS[n]) { showWin(); return; } // последняя глава — сразу поздравление, без лишних нажатий
   const c = CHAPTERS[n - 1];
   $('#end-kicker').textContent = `Глава ${n} пройдена`;
   $('#end-head').textContent = c.head;
   $('#card').classList.remove('open');
   $('#card-img').src = c.card[0]; $('#card-img').alt = c.card[2];
   $('#card-cap').textContent = c.card[1];
-  const next = CHAPTERS[n];
-  $('#next').classList.toggle('hidden', !next);
-  const allDone = CHAPTERS.every((_, i) => done(i + 1));
-  $('#gift').classList.toggle('hidden', !!next || !allDone);
-  if (next) $('#next').textContent = `Дальше: глава ${n + 1}`;
-  $('#soon').classList.toggle('hidden', !!next || allDone);
-  $('#soon').textContent = SOON;
+  $('#next').textContent = `Дальше: глава ${n + 1}`;
+  calm($('#end'));
   $('#end').classList.remove('hidden');
 }
 function showTitle() {
@@ -1154,7 +1164,7 @@ function showTitle() {
     return `<span class="dot lock" aria-label="Глава ${n} — закрыта">🔒</span>`;
   }).join('');
   $('#gift2').classList.toggle('hidden', !all);
-  $('#path-note').textContent = all ? SOON : first > 0 ? 'Звёздочки — пройденные главы, их можно сыграть снова' : '';
+  $('#path-note').textContent = all ? 'Сказка пройдена! Звёздочки — главы, их можно сыграть снова' : first > 0 ? 'Звёздочки — пройденные главы, их можно сыграть снова' : '';
   $('#title').classList.remove('hidden');
   setupCh1();
 }
@@ -1168,6 +1178,9 @@ addEventListener('resize', fit);
 
 // ═══════════ финал: подарок
 const WIN_LINE = V('bonya', 'Ура! Ты прошла всю сказку! А теперь беги к маме и папе — у них для тебя сюрприз!');
+// первые мгновения экран не слушает нажатия: кто быстро жал на реплики, не проскочит его
+function calm(el, ms = 900) { el.classList.add('calm'); setTimeout(() => el.classList.remove('calm'), ms); }
+let winT = 0;
 function showWin() {
   resetChapter();
   document.body.classList.remove('playing');
@@ -1175,13 +1188,16 @@ function showWin() {
   $('#box').classList.remove('open'); $('#win-open').classList.add('hidden'); $('#confetti').innerHTML = '';
   $('#win-cards').innerHTML = CHAPTERS.map((c, i) => `<img src="${c.card[0]}" alt="${c.card[2]}" style="--r:${[-8, 4, -3, 7, -5, 3][i % 6]}deg;animation-delay:${0.6 + i * 0.15}s">`).join('');
   $('#win').classList.remove('hidden');
+  calm($('#win'), 4500);
+  clearTimeout(winT); winT = setTimeout(openGift, 1800); // подарок открывается сам
 }
 function openGift() {
+  clearTimeout(winT); if ($('#win').classList.contains('hidden')) return;
   const b = $('#box'); if (b.classList.contains('open')) return;
   b.classList.add('open'); audio(); sfx.card(); setTimeout(() => sfx.find(), 350);
   const colors = ['#ff5a5a', '#ffd34d', '#5ab4ff', '#7de07a', '#ff8ad0', '#fff'];
   $('#confetti').innerHTML = [...Array(70)].map((_, i) => `<i style="left:${(i * 37) % 100}%;background:${colors[i % 6]};--dx:${((i * 53) % 60) - 30}vw;--rot:${(i * 97) % 720}deg;animation-duration:${2.4 + (i % 7) * 0.35}s;animation-delay:${(i % 10) * 0.06}s"></i>`).join('');
-  setTimeout(() => { $('#win-open').classList.remove('hidden'); playVoice('bonya|' + WIN_LINE); }, 700);
+  setTimeout(() => { if ($('#win').classList.contains('hidden')) return; $('#win-open').classList.remove('hidden'); playVoice('bonya|' + WIN_LINE); }, 700);
 }
 
 // ——— запуск
@@ -1195,7 +1211,6 @@ $('#start').addEventListener('click', (e) => { e.stopPropagation(); audio(); sta
 $('#chapters').addEventListener('click', (e) => { const b = e.target.closest('[data-ch]'); if (!b) return; e.stopPropagation(); audio(); startMusic(); sfx.tap(); playChapter(+b.dataset.ch); });
 $('#next').addEventListener('click', (e) => { e.stopPropagation(); sfx.tap(); playChapter(current + 1); });
 $('#again').addEventListener('click', (e) => { e.stopPropagation(); sfx.tap(); playChapter(current); });
-$('#gift').addEventListener('click', (e) => { e.stopPropagation(); sfx.tap(); showWin(); });
 $('#gift2').addEventListener('click', (e) => { e.stopPropagation(); audio(); startMusic(); sfx.tap(); showWin(); });
 $('#box').addEventListener('click', (e) => { e.stopPropagation(); openGift(); });
 $('#win-menu').addEventListener('click', (e) => { e.stopPropagation(); sfx.tap(); stopVoice(); $('#win').classList.add('hidden'); showTitle(); });

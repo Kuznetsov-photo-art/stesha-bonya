@@ -211,3 +211,9 @@ h1,h2{color:#fff;text-shadow:0 .6cqw 2cqw #0006}
 @keyframes conf{to{transform:translate(var(--dx),110vh) rotate(var(--rot))}}
 #box-star{opacity:0;transform:translateY(30px);transition:transform 1s .5s cubic-bezier(.3,1.5,.5,1),opacity .4s .5s}
 .box.open #box-star{opacity:1;transform:translateY(0)}
+
+/* развязка: звезда вылетает из ворот и садится на ёлку */
+.star-rise{animation:starrise 1.3s cubic-bezier(.3,1.3,.5,1) both;transition:translate 1s cubic-bezier(.4,0,.3,1)}
+.star-rise.on-tree{translate:0 var(--tree-top,92px)}
+@keyframes starrise{from{transform:translate(0,230px) scale(.1);opacity:0}to{transform:none;opacity:1}}
+.screen.calm{pointer-events:none}
